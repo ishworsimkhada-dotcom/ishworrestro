@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ISHWOR RESTRO | Your Taste of the Himalayas — Authentic Nepali Cuisine since 1991</title>
+  <meta name="description" content="ISHWOR RESTRO — Serving authentic Nepali cuisine since 1991. Dal Bhat, Momo, Biryani and more in Bharatpur, Nepal. Your Taste of the Himalayas." />
+  <link rel="icon" type="image/jpeg" href="public/Logo.jpg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            terra: {
+              DEFAULT: '#8B261D',
+              dark: '#6E1C15',
+              light: '#A93B30',
+            },
+            navy: {
+              DEFAULT: '#1E3048',
+              dark: '#15233A',
+              light: '#2A4363',
+            },
+            gold: {
+              DEFAULT: '#D4AF37',
+              dark: '#B8972C',
+              light: '#E3C25C',
+            },
+            cream: {
+              DEFAULT: '#FDFBF7',
+              soft: '#F7F1E6',
+            },
+          },
+          fontFamily: {
+            display: ['"Playfair Display"', 'Georgia', 'serif'],
+            body: ['"Poppins"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            card: '0 10px 30px -12px rgba(30, 48, 72, 0.25)',
+            'card-hover': '0 20px 45px -15px rgba(139, 38, 29, 0.35)',
+          },
+          backgroundImage: {
+            'paisley-radial': 'radial-gradient(circle at 30% 20%, rgba(212,175,55,0.08), transparent 60%), radial-gradient(circle at 70% 80%, rgba(139,38,29,0.06), transparent 55%)',
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    .clip-banner { clip-path: polygon(0 0, 100% 0, 100% 92%, 0 100%); }
+    .mountain-svg { position: absolute; bottom: 0; left: 0; width: 100%; }
+    .menu-card:hover .menu-icon {
+      transform: rotate(-8deg) scale(1.1);
+    }
+    .menu-icon {
+      transition: transform 0.4s ease;
+    }
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-up.in-view { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      .fade-up { transition: none; opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body class="bg-cream font-body text-navy antialiased">
+
+  <!-- ===== NAVIGATION BAR ===== -->
+  <header id="navbar" class="sticky top-0 z-50 bg-navy/95 backdrop-blur border-b border-gold/20 transition-shadow duration-300">
+    <nav class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+      <a href="#home" class="flex items-center gap-3">
+        <img src="public/Logo.jpg" alt="ISHWOR RESTRO logo" class="h-12 w-12 rounded-full object-cover ring-2 ring-gold/60" />
+        <div class="leading-tight">
+          <span class="block font-display text-lg font-bold tracking-wide text-cream sm:text-xl">ISHWOR RESTRO</span>
+          <span class="block text-[10px] uppercase tracking-[0.3em] text-gold sm:text-xs">Est. 1991 · Your Taste of the Himalayas</span>
+        </div>
+      </a>
+
+      <ul class="hidden items-center gap-8 md:flex">
+        <li><a href="#home" class="text-sm font-medium text-cream/85 transition-colors hover:text-gold">Home</a></li>
+        <li><a href="#story" class="text-sm font-medium text-cream/85 transition-colors hover:text-gold">Our Story</a></li>
+        <li><a href="#menu" class="text-sm font-medium text-cream/85 transition-colors hover:text-gold">Menu</a></li>
+        <li><a href="#contact" class="text-sm font-medium text-cream/85 transition-colors hover:text-gold">Contact</a></li>
+      </ul>
+
+      <div class="flex items-center gap-3">
+        <a href="#contact"
+           class="hidden rounded-full bg-gold px-5 py-2.5 text-sm font-semibold text-navy shadow-lg shadow-gold/20 transition-all duration-300 hover:-translate-y-0.5 hover:bg-gold-light hover:shadow-gold/40 sm:inline-block">
+          Reserve Table
+        </a>
+        <button id="menu-toggle" aria-label="Toggle menu" class="rounded-md p-2 text-cream transition-colors hover:bg-navy-light md:hidden">
+          <svg id="icon-open" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+          <svg id="icon-close" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x hidden"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+    </nav>
+
+    <div id="mobile-menu" class="hidden border-t border-gold/20 bg-navy-dark md:hidden">
+      <ul class="flex flex-col gap-1 px-4 py-4">
+        <li><a href="#home" class="block rounded-lg px-4 py-2.5 text-sm font-medium text-cream/85 transition-colors hover:bg-navy-light hover:text-gold">Home</a></li>
+        <li><a href="#story" class="block rounded-lg px-4 py-2.5 text-sm font-medium text-cream/85 transition-colors hover:bg-navy-light hover:text-gold">Our Story</a></li>
+        <li><a href="#menu" class="block rounded-lg px-4 py-2.5 text-sm font-medium text-cream/85 transition-colors hover:bg-navy-light hover:text-gold">Menu</a></li>
+        <li><a href="#contact" class="block rounded-lg px-4 py-2.5 text-sm font-medium text-cream/85 transition-colors hover:bg-navy-light hover:text-gold">Contact</a></li>
+        <li class="pt-2">
+          <a href="#contact" class="block rounded-full bg-gold px-5 py-2.5 text-center text-sm font-semibold text-navy transition-colors hover:bg-gold-light">Reserve Table</a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section id="home" class="relative overflow-hidden bg-navy-dark">
+    <div class="absolute inset-0">
+      <img src="public/Banner.jpg" alt="Warm Nepali restaurant ambience" class="h-full w-full object-cover opacity-45" />
+      <div class="absolute inset-0 bg-gradient-to-b from-navy/70 via-navy/50 to-navy-dark"></div>
+    </div>
+
+    <!-- Mountain silhouette accent -->
+    <svg class="mountain-svg text-navy-dark" viewBox="0 0 1440 160" fill="currentColor" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,120 L180,40 L300,110 L480,20 L640,120 L780,60 L960,130 L1120,50 L1280,120 L1440,70 L1440,160 L0,160 Z" opacity="0.9"/>
+    </svg>
+
+    <div class="relative mx-auto flex max-w-7xl flex-col items-center px-4 pb-28 pt-24 text-center sm:px-6 sm:pt-32 sm:pb-32 lg:px-8">
+      <span class="mb-5 inline-flex items-center gap-2 rounded-full border border-gold/40 bg-navy/40 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.25em] text-gold backdrop-blur">
+        <span class="h-1.5 w-1.5 rounded-full bg-gold"></span>
+        Authentic Nepali Cuisine
+      </span>
+      <h1 class="max-w-3xl font-display text-4xl font-bold leading-tight text-cream sm:text-5xl lg:text-6xl">
+        Taste the Authentic <span class="text-gold">Flavors</span> of the Himalayas
+      </h1>
+      <p class="mt-6 max-w-2xl text-base font-light text-cream/85 sm:text-lg">
+        Serving traditional Nepali recipes passed down since 1991 — crafted with time-honored spices, mountain warmth, and homely hospitality.
+      </p>
+      <div class="mt-9 flex flex-col gap-4 sm:flex-row">
+        <a href="#menu" class="group inline-flex items-center justify-center gap-2 rounded-full bg-gold px-8 py-3.5 text-sm font-semibold text-navy shadow-lg shadow-gold/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-gold-light hover:shadow-xl hover:shadow-gold/40">
+          View Menu
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transition-transform duration-300 group-hover:translate-x-1"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+        <a href="#contact" class="inline-flex items-center justify-center gap-2 rounded-full border-2 border-cream/60 px-8 py-3.5 text-sm font-semibold text-cream transition-all duration-300 hover:-translate-y-0.5 hover:border-gold hover:text-gold">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+          Find Us
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== OUR STORY SECTION ===== -->
+  <section id="story" class="relative overflow-hidden bg-cream py-20 sm:py-28">
+    <div class="pointer-events-none absolute inset-0 bg-paisley-radial"></div>
+    <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="fade-up mx-auto max-w-3xl text-center">
+        <span class="text-xs font-semibold uppercase tracking-[0.3em] text-terra">Since 1991</span>
+        <h2 class="mt-3 font-display text-3xl font-bold text-navy sm:text-4xl lg:text-5xl">Our <span class="text-terra">Heritage</span></h2>
+        <div class="mx-auto mt-5 flex items-center justify-center gap-3" aria-hidden="true">
+          <span class="h-px w-16 bg-gold"></span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18V6H3z"/><path d="M21 10v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V10"/><path d="M7 15h2m4 0h2"/></svg>
+          <span class="h-px w-16 bg-gold"></span>
+        </div>
+        <p class="mt-6 text-base font-light leading-relaxed text-navy/80 sm:text-lg">
+          For over <strong class="font-semibold text-terra">30 years</strong>, ISHWOR RESTRO has carried a deep passion for authentic Nepali dining to every plate.
+          From the fragrant, hand-ground spices of the highlands to the comforting warmth of <em class="font-semibold">dal bhat</em> simmered on a slow flame,
+          our kitchen honors recipes passed down since 1991 — blending tradition with the homely hospitality that makes every guest feel like family.
+        </p>
+      </div>
+
+      <div class="fade-up mt-14 grid gap-6 sm:grid-cols-3">
+        <div class="group rounded-2xl border border-gold/20 bg-white p-8 text-center shadow-card transition-all duration-300 hover:-translate-y-1.5 hover:shadow-card-hover">
+          <span class="menu-icon mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-terra/10 text-terra">
+            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6v6"/><path d="M12 6v6"/><path d="M12 4v2"/><path d="M8 8h4"/><path d="M12 12H8a2 2 0 0 0 0 4h4a2 2 0 0 0 0-4"/><path d="M20 6v6"/><path d="M20 12h-4a2 2 0 0 0 0 4h4a2 2 0 0 0 0-4"/><path d="M20 4v2"/></svg>
+          </span>
+          <h3 class="mt-5 font-display text-lg font-semibold text-navy">30+ Years of Craft</h3>
+          <p class="mt-2 text-sm font-light leading-relaxed text-navy/70">Three decades of recipes perfected and passed down, one generation to the next.</p>
+        </div>
+        <div class="group rounded-2xl border border-gold/20 bg-white p-8 text-center shadow-card transition-all duration-300 hover:-translate-y-1.5 hover:shadow-card-hover">
+          <span class="menu-icon mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-gold/15 text-gold-dark">
+            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+          </span>
+          <h3 class="mt-5 font-display text-lg font-semibold text-navy">Traditional Spices</h3>
+          <p class="mt-2 text-sm font-light leading-relaxed text-navy/70">Hand-ground Himalayan spices and herbs, used exactly as our forebears taught us.</p>
+        </div>
+        <div class="group rounded-2xl border border-gold/20 bg-white p-8 text-center shadow-card transition-all duration-300 hover:-translate-y-1.5 hover:shadow-card-hover">
+          <span class="menu-icon mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-navy/10 text-navy">
+            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          </span>
+          <h3 class="mt-5 font-display text-lg font-semibold text-navy">Homely Hospitality</h3>
+          <p class="mt-2 text-sm font-light leading-relaxed text-navy/70">The warmth of a Nepali home — every guest welcomed like family since day one.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MENU SECTION ===== -->
+  <section id="menu" class="relative overflow-hidden bg-navy py-20 sm:py-28">
+    <svg class="absolute top-0 left-0 w-full text-cream/5" viewBox="0 0 1440 160" fill="currentColor" preserveAspectRatio="none" aria-hidden="true" style="transform: scaleY(-1);">
+      <path d="M0,120 L180,40 L300,110 L480,20 L640,120 L780,60 L960,130 L1120,50 L1280,120 L1440,70 L1440,160 L0,160 Z" opacity="0.5"/>
+    </svg>
+
+    <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="fade-up mx-auto max-w-3xl text-center">
+        <span class="text-xs font-semibold uppercase tracking-[0.3em] text-gold">From Our Kitchen</span>
+        <h2 class="mt-3 font-display text-3xl font-bold text-cream sm:text-4xl lg:text-5xl">The <span class="text-gold">Menu</span></h2>
+        <p class="mt-4 text-base font-light text-cream/75">Hand-picked Himalayan favorites, served fresh every day.</p>
+
+        <!-- Category Tabs -->
+        <div class="mt-8 inline-flex rounded-full border border-gold/30 bg-navy-dark p-1.5">
+          <button data-tab="mains" class="tab-btn rounded-full px-6 py-2.5 text-sm font-semibold transition-all duration-300 sm:px-8">Mains &amp; Dishes</button>
+          <button data-tab="beverages" class="tab-btn rounded-full px-6 py-2.5 text-sm font-semibold transition-all duration-300 sm:px-8">Beverages</button>
+        </div>
+      </div>
+
+      <!-- Mains -->
+      <div id="tab-mains" class="tab-panel mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <article class="menu-card group rounded-2xl border border-gold/15 bg-cream p-6 shadow-card transition-all duration-300 hover:-translate-y-1.5 hover:border-gold/40 hover:shadow-card-hover">
+          <div class="flex items-start justify-between gap-4">
+            <span class="menu-icon flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-terra/10 text-terra">
+              <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+            </span>
+            <div class="text-right">
+              <p class="font-display text-xl font-bold text-terra">Rs. 350</p>
+              <p class="text-[11px] uppercase tracking-widest text-navy/50">NPR</p>
+            </div>
+          </div>
+          <h3 class="mt-4 font-display text-xl font-semibold text-navy">Dal Bhat Tarkari</h3>
+          <p class="mt-2 text-sm font-light leading-relaxed text-navy/70">Traditional Nepali platter with rice, lentil soup, and seasonal vegetable curry.</p>
+        </article>
+
+        <article class="menu-card group rounded-2xl border border-gold/15 bg-cream p-6 shadow-card transition-all duration-300 hover:-translate-y-1.5 hover:border-gold/40 hover:shadow-card-hover">
+          <div class="flex items-start justify-between gap-4">
+            <span class="menu-icon flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-gold/15 text-gold-dark">
+              <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+            </span>
+            <div class="text-right">
+              <p class="font-display text-xl font-bold text-terra">Rs. 200</p>
+              <p class="text-[11px] uppercase tracking-widest text-navy/50">NPR</p>
+            </div>
+          </div>
+          <h3 class="mt-4 font-display text-xl font-semibold text-navy">Roti</h3>
+          <p class="mt-2 text-sm font-light leading-relaxed text-navy/70">Freshly baked flatbread served warm.</p>
+        </article>
+
+        <article class="menu-card group rounded-2xl border border-gold/15 bg-cream p-6 shadow-card transition-all duration-300 hover:-translate-y-1.5 hover:border-gold/40 hover:shadow-card-hover">
+          <div class="flex items-start justify-between gap-4">
+            <span class="menu-icon flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-terra/10 text-terra">
+              <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 3h15"/><path d="M6 3v16a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V3"/><path d="M6 14h12"/></svg>
+            </span>
+            <div class="text-right">
+              <p class="font-display text-xl font-bold text-terra">Rs. 150</p>
+              <p class="text-[11px] uppercase tracking-widest text-navy/50">NPR</p>
+            </div>
+          </div>
+          <h3 class="mt-4 font-display text-xl font-semibold text-navy">Veg Momo</h3>
+          <p class="mt-2 text-sm font-light leading-relaxed text-navy/70">Steamed vegetable dumplings served with spicy tomato chutney.</p>
+        </article>
+
+        <article class="menu-card group rounded-2xl border border-gold/15 bg-cream p-6 shadow-card transition-all duration-300 hover:-translate-y-1.5 hover:border-gold/40 hover:shadow-card-hover">
+          <div class="flex items-start justify-between gap-4">
+            <span class="menu-icon flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-navy/10 text-navy">
+              <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8a5 5 0 0 0-9 0c0 3 2 4 2 6h5c0-2 2-3 2-6"/><path d="M13 14v3"/><path d="M8 22h8"/></svg>
+            </span>
+            <div class="text-right">
+              <p class="font-display text-xl font-bold text-terra">Rs. 200</p>
+              <p class="text-[11px] uppercase tracking-widest text-navy/50">NPR</p>
+            </div>
+          </div>
+          <h3 class="mt-4 font-display text-xl font-semibold text-navy">Chicken Momo</h3>
+          <p class="mt-2 text-sm font-light leading-relaxed text-navy/70">Juicy minced chicken dumplings served with signature dip.</p>
+        </article>
+
+        <article class="menu-card group rounded-2xl border border-gold/15 bg-cream p-6 shadow-card transition-all duration-300 hover:-translate-y-1.5 hover:border-gold/40 hover:shadow-card-hover">
+          <div class="flex items-start justify-between gap-4">
+            <span class="menu-icon flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-gold/15 text-gold-dark">
+              <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20"/><path d="M4 12V7h6v5"/><path d="M14 12V7h6v5"/><path d="M6 12v5h3v-5"/><path d="M15 12v5h3v-5"/></svg>
+            </span>
+            <div class="text-right">
+              <p class="font-display text-xl font-bold text-terra">Rs. 550</p>
+              <p class="text-[11px] uppercase tracking-widest text-navy/50">NPR</p>
+            </div>
+          </div>
+          <h3 class="mt-4 font-display text-xl font-semibold text-navy">Biryani</h3>
+          <p class="mt-2 text-sm font-light leading-relaxed text-navy/70">Aromatic basmati rice cooked with rich spices and herbs.</p>
+        </article>
+      </div>
+
+      <!-- Beverages -->
+      <div id="tab-beverages" class="tab-panel mt-12 grid hidden gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <article class="menu-card group rounded-2xl border border-gold/15 bg-cream p-6 shadow-card transition-all duration-300 hover:-translate-y-1.5 hover:border-gold/40 hover:shadow-card-hover">
+          <div class="flex items-start justify-between gap-4">
+            <span class="menu-icon flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-terra/10 text-terra">
+              <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v5"/><path d="M12 2v5"/><path d="M10 9v2a6 6 0 0 1-6 6h12a6 6 0 0 1-6-6V9"/><path d="M10 9h4"/><path d="M10 4h4"/></svg>
+            </span>
+            <div class="text-right">
+              <p class="font-display text-xl font-bold text-terra">Rs. 120</p>
+              <p class="text-[11px] uppercase tracking-widest text-navy/50">NPR</p>
+            </div>
+          </div>
+          <h3 class="mt-4 font-display text-xl font-semibold text-navy">Lassi</h3>
+          <p class="mt-2 text-sm font-light leading-relaxed text-navy/70">Refreshing traditional yogurt-based sweet drink.</p>
+        </article>
+
+        <article class="menu-card group rounded-2xl border border-gold/15 bg-cream p-6 shadow-card transition-all duration-300 hover:-translate-y-1.5 hover:border-gold/40 hover:shadow-card-hover">
+          <div class="flex items-start justify-between gap-4">
+            <span class="menu-icon flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-navy/10 text-navy">
+              <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v5"/><path d="M12 2v5"/><path d="M10 9v2a6 6 0 0 1-6 6h12a6 6 0 0 1-6-6V9"/><path d="M10 9h4"/><path d="M10 4h4"/></svg>
+            </span>
+            <div class="text-right">
+              <p class="font-display text-xl font-bold text-terra">Rs. 50</p>
+              <p class="text-[11px] uppercase tracking-widest text-navy/50">NPR</p>
+            </div>
+          </div>
+          <h3 class="mt-4 font-display text-xl font-semibold text-navy">Cold Drinks</h3>
+          <p class="mt-2 text-sm font-light leading-relaxed text-navy/70">Assorted soft drinks.</p>
+        </article>
+      </div>
+
+      <p class="fade-up mt-12 text-center text-sm font-light text-cream/60">
+        Prices listed in Nepali Rupees (Rs. NPR). Tax and service charges may apply.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT / FOOTER ===== -->
+  <footer id="contact" class="relative overflow-hidden bg-navy-dark pt-20 text-cream">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="fade-up grid gap-12 lg:grid-cols-2">
+        <!-- Contact info -->
+        <div>
+          <h2 class="font-display text-3xl font-bold sm:text-4xl">Reserve Your <span class="text-gold">Table</span></h2>
+          <p class="mt-4 max-w-md text-base font-light text-cream/75">
+            Join us for a taste of the Himalayas. Book ahead for a warm seat at the family table.
+          </p>
+
+          <ul class="mt-8 space-y-5 text-sm">
+            <li class="flex items-center gap-4">
+              <span class="flex h-11 w-11 items-center justify-center rounded-full bg-gold/15 text-gold">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+              </span>
+              <div>
+                <p class="text-xs uppercase tracking-widest text-cream/50">Address</p>
+                <p class="mt-0.5 font-medium">Bharatpur, Nepal</p>
+              </div>
+            </li>
+            <li class="flex items-center gap-4">
+              <span class="flex h-11 w-11 items-center justify-center rounded-full bg-gold/15 text-gold">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </span>
+              <div>
+                <p class="text-xs uppercase tracking-widest text-cream/50">Open Daily</p>
+                <p class="mt-0.5 font-medium">10:00 AM – 10:00 PM</p>
+              </div>
+            </li>
+            <li class="flex items-center gap-4">
+              <span class="flex h-11 w-11 items-center justify-center rounded-full bg-gold/15 text-gold">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </span>
+              <div>
+                <p class="text-xs uppercase tracking-widest text-cream/50">Phone</p>
+                <a href="tel:+9779841000000" class="mt-0.5 font-medium transition-colors hover:text-gold">+977 9841-000000</a>
+              </div>
+            </li>
+          </ul>
+
+          <div class="mt-8 flex items-center gap-4">
+            <p class="text-sm font-semibold uppercase tracking-widest text-cream/60">Follow Us</p>
+            <div class="flex gap-3">
+              <a href="#" aria-label="Facebook" class="flex h-10 w-10 items-center justify-center rounded-full border border-gold/30 text-cream/80 transition-all duration-300 hover:-translate-y-0.5 hover:border-gold hover:bg-gold hover:text-navy">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+              </a>
+              <a href="#" aria-label="Instagram" class="flex h-10 w-10 items-center justify-center rounded-full border border-gold/30 text-cream/80 transition-all duration-300 hover:-translate-y-0.5 hover:border-gold hover:bg-gold hover:text-navy">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+              </a>
+              <a href="#" aria-label="TripAdvisor" class="flex h-10 w-10 items-center justify-center rounded-full border border-gold/30 text-cream/80 transition-all duration-300 hover:-translate-y-0.5 hover:border-gold hover:bg-gold hover:text-navy">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reservation form -->
+        <form id="reserve-form" class="rounded-2xl border border-gold/20 bg-cream p-6 text-navy shadow-card sm:p-8">
+          <h3 class="font-display text-2xl font-bold">Book a Reservation</h3>
+          <p class="mt-1 text-sm font-light text-navy/70">We'll confirm your table shortly.</p>
+
+          <div class="mt-6 grid gap-5 sm:grid-cols-2">
+            <div class="sm:col-span-2">
+              <label for="res-name" class="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-navy/60">Your Name</label>
+              <input type="text" id="res-name" name="name" required placeholder="e.g. Sanjay Gurung"
+                     class="w-full rounded-lg border border-navy/15 bg-white px-4 py-3 text-sm outline-none transition-colors focus:border-terra focus:ring-2 focus:ring-terra/20" />
+            </div>
+            <div>
+              <label for="res-phone" class="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-navy/60">Phone</label>
+              <input type="tel" id="res-phone" name="phone" required placeholder="+977 98XXXXXXXX"
+                     class="w-full rounded-lg border border-navy/15 bg-white px-4 py-3 text-sm outline-none transition-colors focus:border-terra focus:ring-2 focus:ring-terra/20" />
+            </div>
+            <div>
+              <label for="res-party" class="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-navy/60">Party Size</label>
+              <input type="number" id="res-party" name="party" required min="1" max="50" placeholder="e.g. 4"
+                     class="w-full rounded-lg border border-navy/15 bg-white px-4 py-3 text-sm outline-none transition-colors focus:border-terra focus:ring-2 focus:ring-terra/20" />
+            </div>
+            <div class="sm:col-span-2">
+              <label for="res-date" class="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-navy/60">Date</label>
+              <input type="date" id="res-date" name="date" required
+                     class="w-full rounded-lg border border-navy/15 bg-white px-4 py-3 text-sm outline-none transition-colors focus:border-terra focus:ring-2 focus:ring-terra/20" />
+            </div>
+          </div>
+
+          <button type="submit" class="group mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full bg-terra px-6 py-3.5 text-sm font-semibold text-cream shadow-lg shadow-terra/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-terra-light hover:shadow-xl hover:shadow-terra/40">
+            Request Reservation
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transition-transform duration-300 group-hover:translate-x-1"><path d="M22 2 11 13"/><path d="M22 2l-7 20-4-9-9-4Z"/></svg>
+          </button>
+          <p id="form-success" class="mt-4 hidden rounded-lg bg-green-50 px-4 py-3 text-center text-sm font-medium text-green-700">
+            Thank you! Your reservation request has been received. We'll call you to confirm.
+          </p>
+        </form>
+      </div>
+    </div>
+
+    <div class="mt-16 border-t border-gold/15 bg-navy/60 py-6">
+      <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6 lg:px-8">
+        <div class="flex items-center gap-2 text-sm text-cream/70">
+          <img src="public/Logo.jpg" alt="" class="h-8 w-8 rounded-full object-cover ring-1 ring-gold/40" />
+          <span class="font-display font-semibold text-cream">ISHWOR RESTRO</span>
+          <span class="text-cream/40">·</span>
+          <span>Est. 1991</span>
+        </div>
+        <p class="text-center text-xs text-cream/60">
+          © <span id="year">2026</span> ISHWOR RESTRO. Your Taste of the Himalayas. All rights reserved.
+        </p>
+        <p class="text-xs text-cream/50">Bharatpur, Nepal</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ---- Sticky nav shadow ----
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('shadow-xl', window.scrollY > 10);
+    }, { passive: true });
+
+    // ---- Mobile menu toggle ----
+    const toggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('icon-open');
+    const iconClose = document.getElementById('icon-close');
+
+    toggle.addEventListener('click', () => {
+      const isOpen = mobileMenu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden', !isOpen);
+      iconClose.classList.toggle('hidden', isOpen);
+    });
+
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      });
+    });
+
+    // ---- Menu category tabs ----
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.tab-panel');
+
+    function setActiveTab(name) {
+      tabButtons.forEach(btn => {
+        const active = btn.dataset.tab === name;
+        btn.classList.toggle('bg-gold', active);
+        btn.classList.toggle('text-navy', active);
+        btn.classList.toggle('shadow-lg', active);
+        btn.classList.toggle('shadow-gold/30', active);
+        btn.classList.toggle('text-cream/70', !active);
+      });
+      panels.forEach(panel => {
+        panel.classList.toggle('hidden', panel.id !== 'tab-' + name);
+      });
+    }
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => setActiveTab(btn.dataset.tab));
+    });
+    setActiveTab('mains');
+
+    // ---- Scroll reveal ----
+    const revealables = document.querySelectorAll('.fade-up');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealables.forEach(el => observer.observe(el));
+
+    // ---- Reservation form (demo handler) ----
+    const form = document.getElementById('reserve-form');
+    const success = document.getElementById('form-success');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      success.classList.remove('hidden');
+      form.reset();
+      setTimeout(() => success.classList.add('hidden'), 6000);
+    });
+
+    // ---- Footer year ----
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
